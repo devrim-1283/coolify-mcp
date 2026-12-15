@@ -105,6 +105,13 @@ FROM base AS runtime
 # one line that still picks up an Alpine security update on rebuild.
 RUN apk add --no-cache tini
 
+# npm, npx, corepack and yarn are build tools; the server starts with `node`
+# directly and never calls them. Their bundled dependencies (tar, brace-expansion,
+# cross-spawn, ...) only add image-scan findings, so drop them from the final image.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
 ENV NODE_ENV=production
 
 COPY --from=deps /app/node_modules ./node_modules
