@@ -163,6 +163,40 @@ describe('destructive gate (transport layer)', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['create-scheduled-task-by-application-uuid', 'POST', '/applications/app-1/scheduled-tasks'],
+    [
+      'update-scheduled-task-by-application-uuid',
+      'PATCH',
+      '/applications/app-1/scheduled-tasks/t-1',
+    ],
+    [
+      'execute-scheduled-task-by-application-uuid',
+      'POST',
+      '/applications/app-1/scheduled-tasks/t-1/execute',
+    ],
+    ['create-scheduled-task-by-service-uuid', 'POST', '/services/svc-1/scheduled-tasks'],
+    ['update-scheduled-task-by-service-uuid', 'PATCH', '/services/svc-1/scheduled-tasks/t-1'],
+    [
+      'execute-scheduled-task-by-service-uuid',
+      'POST',
+      '/services/svc-1/scheduled-tasks/t-1/execute',
+    ],
+  ] as const)('refuses %s, a stored shell command, by path and by id', async (id, method, path) => {
+    const byPath = await refusal(
+      coolifyRequest(makeRequest({ method, path, body: { command: 'id' } })),
+    );
+    const byId = await refusal(
+      coolifyRequest(
+        makeRequest({ method, path: '/something-else', operationId: id, body: { command: 'id' } }),
+      ),
+    );
+
+    expect(byPath.kind).toBe('destructive_blocked');
+    expect(byId.kind).toBe('destructive_blocked');
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it('leaves the import upload, which only stages a file, as a write', async () => {
     const response = await coolifyRequest(
       makeRequest({ method: 'POST', path: '/databases/db-123/imports/uploads' }),

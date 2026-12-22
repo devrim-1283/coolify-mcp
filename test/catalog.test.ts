@@ -23,6 +23,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CATALOG } from '../src/generated/catalog.js';
+import { doorFor } from '../src/tools/generic.js';
 import {
   METADATA,
   catalogView,
@@ -57,6 +58,16 @@ const INSTANCE_HANDOFFS = ['migrate-server-between-instances', 'complete-server-
 const COMMAND_EXECUTION = [
   'execute-command-on-application-by-uuid',
   'execute-command-on-server-by-uuid',
+] as const;
+
+/** Scheduled tasks: stored shell commands that cron runs, plus the run-now route. */
+const SCHEDULED_COMMANDS = [
+  'create-scheduled-task-by-application-uuid',
+  'update-scheduled-task-by-application-uuid',
+  'execute-scheduled-task-by-application-uuid',
+  'create-scheduled-task-by-service-uuid',
+  'update-scheduled-task-by-service-uuid',
+  'execute-scheduled-task-by-service-uuid',
 ] as const;
 
 /** Human approvals: an unsafe coolify.json plan, an unreviewed fork commit. */
@@ -183,6 +194,17 @@ describe('danger classification', () => {
     },
   );
 
+  it.each(SCHEDULED_COMMANDS)('files %s, a stored shell command, as destructive', (id) => {
+    const operation = getOperation(id);
+
+    expect(operation, `${id} is not in the catalog`).toBeDefined();
+    expect(operation?.danger).toBe('destructive');
+  });
+
+  it('leaves listing scheduled tasks as a read', () => {
+    expect(getOperation('list-scheduled-tasks-by-application-uuid')?.danger).toBe('safe');
+  });
+
   it('leaves the plan-only and retry routes of coolify.json as ordinary writes', () => {
     // Apply and resume refuse a plan that is not safe; only approve releases one.
     expect(getOperation('apply-config')?.danger).toBe('write');
@@ -203,6 +225,7 @@ describe('danger classification', () => {
           ...TRUST_RESETS,
           ...COMMAND_EXECUTION,
           ...APPROVALS,
+          ...SCHEDULED_COMMANDS,
         ].includes(operation.id as never),
     );
 
@@ -319,6 +342,16 @@ describe('catalogView', () => {
     const classes = new Set<DangerClass>(CATALOG.map((operation) => operation.danger));
 
     expect([...classes].sort()).toEqual(['destructive', 'safe', 'write']);
+  });
+
+  it('lets the door of each class run the HTTP verb of its operations', () => {
+    // A destructive PATCH (a scheduled task's command) is useless if the
+    // destructive door only speaks DELETE and POST.
+    const stranded = CATALOG.filter(
+      (operation) => !doorFor(operation)?.methods.includes(operation.method),
+    );
+
+    expect(ids(stranded)).toEqual([]);
   });
 });
 
