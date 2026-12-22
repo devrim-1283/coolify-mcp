@@ -150,6 +150,7 @@ const FAMILY_KEYS: Record<OperationFamily, true> = {
   vultr: true,
   hostinger: true,
   tags: true,
+  config: true,
   other: true,
 };
 

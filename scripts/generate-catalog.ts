@@ -155,6 +155,13 @@ const FAMILY_BY_SEGMENT: Readonly<Record<string, OperationFamily>> = {
   vultr: 'vultr',
   hostinger: 'hostinger',
   tags: 'tags',
+  // coolify.json: links, revisions and their plans and applies.
+  config: 'config',
+  // Every `/environments/{uuid}/...` route is a coolify.json export, plan or
+  // template; environments themselves are listed under `/projects`.
+  environments: 'config',
+  // OIDC token exchange for CI publishers: a credential, like the API tokens.
+  auth: 'security',
 };
 
 // ---------------------------------------------------------------------------
