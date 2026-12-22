@@ -48,7 +48,7 @@ import {
   isReachable,
   searchOperations,
 } from '../catalog/index.js';
-import { coolifyRequest } from '../http/client.js';
+import { coolifyRequest, turnsOffForkApproval } from '../http/client.js';
 import { renderEnvelope, shapeResponse } from '../shaping/envelope.js';
 import { isSensitiveKey, redact, redactObject } from '../shaping/redact.js';
 import { CoolifyError } from '../types.js';
@@ -693,6 +693,19 @@ function guardDoor(operation: CatalogOperation, door: Door): ToolResult | undefi
   );
 }
 
+/**
+ * The transport escalates some writes to destructive by their body (see
+ * `turnsOffForkApproval`). The door has to agree, or with destructive
+ * operations allowed such a call would still run through
+ * execute_write_operation, whose missing destructiveHint lets a host
+ * auto-approve it.
+ */
+function escalateByBody(operation: CatalogOperation, args: Args): CatalogOperation {
+  if (operation.danger === 'destructive') return operation;
+  if (!turnsOffForkApproval(readRecord(args, 'body'))) return operation;
+  return { ...operation, danger: 'destructive' };
+}
+
 async function executeHandler(
   shape: ExecuteShape,
   args: Args,
@@ -711,10 +724,11 @@ async function executeHandler(
     const operation = findOperation(cfg, id);
     if (operation === undefined) return unknownOperation(cfg, id);
 
-    const refusal = guardDoor(operation, shape.door);
+    const effective = escalateByBody(operation, args);
+    const refusal = guardDoor(effective, shape.door);
     if (refusal !== undefined) return refusal;
 
-    return await runOperation(shape, operation, args, cfg, extra);
+    return await runOperation(shape, effective, args, cfg, extra);
   } catch (error) {
     return renderError(
       error,
