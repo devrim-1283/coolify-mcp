@@ -44,6 +44,7 @@ export type OperationFamily =
   | 'vultr'
   | 'hostinger'
   | 'tags'
+  | 'config'
   | 'other';
 
 export interface CatalogOperation {
