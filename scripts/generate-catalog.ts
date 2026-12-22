@@ -31,13 +31,13 @@ import type {
  * quietly adapts to whatever it is fed will happily emit a half-catalog after a
  * bad spec refresh. Bump this deliberately, in the same commit as the new spec.
  */
-const EXPECTED_RAW_OPERATIONS = 334;
+const EXPECTED_RAW_OPERATIONS = 373;
 
 /**
  * The spec's own `info.version` is the constant "0.1" and carries no
  * information. This is the coollabsio/coolify release the spec was taken from.
  */
-const COOLIFY_VERSION = '4.7.13';
+const COOLIFY_VERSION = '4.8.0-rc.2';
 
 /**
  * Hand-maintained. These are not DELETEs, so the "gate the DELETEs" rule misses

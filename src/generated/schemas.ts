@@ -1,5 +1,5 @@
 // GENERATED FILE — DO NOT EDIT, run npm run codegen
-// Source: scripts/coolify-openapi.json (Coolify 4.7.13)
+// Source: scripts/coolify-openapi.json (Coolify 4.8.0-rc.2)
 
 /**
  * Dereferenced, pruned request-body schemas keyed by operation id.
@@ -69,6 +69,17 @@ export const SCHEMAS: Record<string, unknown> = {
       force_domain_override: {
         type: 'boolean',
         default: false,
+      },
+    },
+    type: 'object',
+  },
+  'approve-preview-commit-by-pull-request-id': {
+    required: ['commit'],
+    properties: {
+      commit: {
+        description: 'Full SHA of the reviewed commit. It must match pending_approval_commit of the preview.',
+        type: 'string',
+        pattern: '^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$',
       },
     },
     type: 'object',
@@ -298,9 +309,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -403,7 +445,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       use_build_secrets: {
         type: 'boolean',
-        default: false,
+        default: true,
         description: 'Use Docker Build Secrets for build-time environment variables.',
       },
       is_git_submodules_enabled: {
@@ -457,6 +499,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -596,6 +646,11 @@ export const SCHEMAS: Record<string, unknown> = {
         maximum: 12,
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       connect_to_docker_network: {
         type: 'boolean',
@@ -848,9 +903,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -953,7 +1039,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       use_build_secrets: {
         type: 'boolean',
-        default: false,
+        default: true,
         description: 'Use Docker Build Secrets for build-time environment variables.',
       },
       is_git_submodules_enabled: {
@@ -1007,6 +1093,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -1146,6 +1240,11 @@ export const SCHEMAS: Record<string, unknown> = {
         maximum: 12,
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       connect_to_docker_network: {
         type: 'boolean',
@@ -1398,9 +1497,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -1558,6 +1688,11 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'boolean',
         description: 'Make pull request deployments public.',
       },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
       stop_grace_period: {
         type: 'integer',
         nullable: true,
@@ -1696,6 +1831,11 @@ export const SCHEMAS: Record<string, unknown> = {
         maximum: 12,
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       connect_to_docker_network: {
         type: 'boolean',
@@ -1948,9 +2088,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -2053,7 +2224,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       use_build_secrets: {
         type: 'boolean',
-        default: false,
+        default: true,
         description: 'Use Docker Build Secrets for build-time environment variables.',
       },
       is_git_submodules_enabled: {
@@ -2107,6 +2278,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -2246,6 +2425,11 @@ export const SCHEMAS: Record<string, unknown> = {
         maximum: 12,
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       connect_to_docker_network: {
         type: 'boolean',
@@ -2432,9 +2616,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -2493,7 +2708,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       use_build_secrets: {
         type: 'boolean',
-        default: false,
+        default: true,
         description: 'Use Docker Build Secrets for build-time environment variables.',
       },
       is_git_submodules_enabled: {
@@ -2547,6 +2762,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -2686,6 +2909,11 @@ export const SCHEMAS: Record<string, unknown> = {
         maximum: 12,
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       connect_to_docker_network: {
         type: 'boolean',
@@ -2854,9 +3082,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -2915,7 +3174,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       use_build_secrets: {
         type: 'boolean',
-        default: false,
+        default: true,
         description: 'Use Docker Build Secrets for build-time environment variables.',
       },
       is_git_submodules_enabled: {
@@ -2969,6 +3228,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+        default: true,
+        description: 'With public pull request deployments, each commit of a pull request from a fork waits for an admin to approve it. Set to false to deploy fork pull requests without approval.',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -3109,6 +3376,11 @@ export const SCHEMAS: Record<string, unknown> = {
         default: 4,
         description: 'Argon2id time cost (iterations) for the HTTP Basic Authentication password.',
       },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
+      },
       connect_to_docker_network: {
         type: 'boolean',
         description: 'The flag to connect the service to the predefined Docker network.',
@@ -3131,6 +3403,32 @@ export const SCHEMAS: Record<string, unknown> = {
           type: 'string',
         },
         description: 'Tags to assign to the application.',
+      },
+    },
+    type: 'object',
+  },
+  'execute-command-on-application-by-uuid': {
+    required: ['command'],
+    properties: {
+      command: {
+        type: 'string',
+        description: 'Shell command to execute in the application container.',
+      },
+      timeout: {
+        type: 'integer',
+        description: 'Command timeout in seconds. Maximum 10 seconds. Defaults to 10 seconds.',
+      },
+      container: {
+        type: 'string',
+        description: 'Optional container name when the application has multiple running containers.',
+      },
+      server_uuid: {
+        type: 'string',
+        description: 'Optional server UUID when the application runs on multiple servers.',
+      },
+      pull_request_id: {
+        type: 'integer',
+        description: 'Optional preview pull request identifier.',
       },
     },
     type: 'object',
@@ -3336,9 +3634,40 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Custom labels.',
       },
+      replicas: {
+        type: 'integer',
+        minimum: 1,
+        maximum: 20,
+        description: 'Number of containers on one server. Not used by the dockercompose build pack.',
+      },
+      load_balancer_strategy: {
+        type: 'string',
+        enum: ['round_robin', 'least_connections', 'least_time', 'client_ip'],
+        description: 'How the proxy picks a replica for a request. Not used by the dockercompose build pack.',
+      },
+      is_sticky_session_enabled: {
+        type: 'boolean',
+        description: 'Keep a visitor on one replica with a cookie.',
+      },
+      sticky_session_cookie_name: {
+        type: 'string',
+        description: 'Name of the sticky session cookie. Lowercase letters, digits, - and _, starting with a letter.',
+      },
+      sticky_session_max_age: {
+        type: 'integer',
+        nullable: true,
+        minimum: 60,
+        maximum: 31536000,
+        description: 'Seconds that the sticky session cookie lasts. Null lasts until the browser closes.',
+      },
       custom_docker_run_options: {
         type: 'string',
         description: 'Custom docker run options.',
+      },
+      custom_docker_build_options: {
+        type: 'string',
+        nullable: true,
+        description: 'Custom docker build options, for example --cache-from and --cache-to. Supports the {{COOLIFY_BRANCH}}, {{COOLIFY_RESOURCE_UUID}}, and {{SOURCE_COMMIT}} placeholders.',
       },
       post_deployment_command: {
         type: 'string',
@@ -3377,6 +3706,11 @@ export const SCHEMAS: Record<string, unknown> = {
         nullable: true,
         description: 'How to set redirect with Traefik / Caddy. www<->non-www.',
         enum: ['www', 'non-www', 'both'],
+      },
+      ip_allowlist: {
+        type: 'string',
+        nullable: true,
+        description: 'Comma-separated IP addresses or CIDR ranges allowed to reach the application through the proxy. Empty allows everyone.',
       },
       instant_deploy: {
         type: 'boolean',
@@ -3517,6 +3851,12 @@ export const SCHEMAS: Record<string, unknown> = {
       is_pr_deployments_public_enabled: {
         type: 'boolean',
         description: 'Make pull request deployments public.',
+      },
+      is_pr_deployments_public_approval_required: {
+        type: 'boolean',
+      },
+      use_production_values_in_previews: {
+        type: 'boolean',
       },
       stop_grace_period: {
         type: 'integer',
@@ -3659,6 +3999,17 @@ export const SCHEMAS: Record<string, unknown> = {
       is_shown_once: {
         type: 'boolean',
       },
+      copy_value_to_preview: {
+        type: 'boolean',
+      },
+      compose_services: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        nullable: true,
+        description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
+      },
     },
     type: 'object',
   },
@@ -3687,6 +4038,14 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       is_shown_once: {
         type: 'boolean',
+      },
+      compose_services: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        nullable: true,
+        description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
       },
     },
     type: 'object',
@@ -3720,6 +4079,17 @@ export const SCHEMAS: Record<string, unknown> = {
             },
             is_shown_once: {
               type: 'boolean',
+            },
+            copy_value_to_preview: {
+              type: 'boolean',
+            },
+            compose_services: {
+              type: 'array',
+              items: {
+                type: 'string',
+              },
+              nullable: true,
+              description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
             },
           },
           type: 'object',
@@ -4219,6 +4589,26 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
         description: 'Clickhouse admin password',
       },
+      influxdb_admin_user: {
+        type: 'string',
+        description: 'InfluxDB admin user. Only before the first start.',
+      },
+      influxdb_admin_password: {
+        type: 'string',
+        description: 'InfluxDB admin password. Only before the first start.',
+      },
+      influxdb_admin_token: {
+        type: 'string',
+        description: 'InfluxDB admin API token. Only before the first start.',
+      },
+      influxdb_org: {
+        type: 'string',
+        description: 'InfluxDB initial organization. Only before the first start.',
+      },
+      influxdb_bucket: {
+        type: 'string',
+        description: 'InfluxDB initial bucket. Only before the first start.',
+      },
       dragonfly_password: {
         type: 'string',
         description: 'DragonFly password',
@@ -4563,6 +4953,115 @@ export const SCHEMAS: Record<string, unknown> = {
       clickhouse_admin_password: {
         type: 'string',
         description: 'Clickhouse admin password',
+      },
+      name: {
+        type: 'string',
+        description: 'Name of the database',
+      },
+      description: {
+        type: 'string',
+        description: 'Description of the database',
+      },
+      image: {
+        type: 'string',
+        description: 'Docker Image of the database',
+      },
+      is_public: {
+        type: 'boolean',
+        description: 'Is the database public?',
+      },
+      public_port: {
+        type: 'integer',
+        description: 'Public port of the database',
+      },
+      public_port_timeout: {
+        type: 'integer',
+        description: 'Public port timeout in seconds (default: 3600)',
+      },
+      limits_memory: {
+        type: 'string',
+        description: 'Memory limit of the database',
+      },
+      limits_memory_swap: {
+        type: 'string',
+        description: 'Memory swap limit of the database',
+      },
+      limits_memory_swappiness: {
+        type: 'integer',
+        description: 'Memory swappiness of the database',
+      },
+      limits_memory_reservation: {
+        type: 'string',
+        description: 'Memory reservation of the database',
+      },
+      limits_cpus: {
+        type: 'string',
+        description: 'CPU limit of the database',
+      },
+      limits_cpuset: {
+        type: 'string',
+        description: 'CPU set of the database',
+      },
+      limits_cpu_shares: {
+        type: 'integer',
+        description: 'CPU shares of the database',
+      },
+      instant_deploy: {
+        type: 'boolean',
+        description: 'Instant deploy the database',
+      },
+      tags: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Tags to assign to the database.',
+      },
+    },
+    type: 'object',
+  },
+  'create-database-influxdb': {
+    required: ['server_uuid', 'project_uuid'],
+    properties: {
+      server_uuid: {
+        type: 'string',
+        description: 'UUID of the server',
+      },
+      project_uuid: {
+        type: 'string',
+        description: 'UUID of the project',
+      },
+      environment_name: {
+        type: 'string',
+        description: 'Name of the environment. You need to provide at least one of environment_name or environment_uuid.',
+      },
+      environment_uuid: {
+        type: 'string',
+        description: 'UUID of the environment. You need to provide at least one of environment_name or environment_uuid.',
+      },
+      destination_uuid: {
+        type: 'string',
+        description: 'UUID of the destination if the server has multiple destinations',
+      },
+      influxdb_admin_user: {
+        type: 'string',
+        description: 'InfluxDB admin user.',
+      },
+      influxdb_admin_password: {
+        type: 'string',
+        description: 'InfluxDB admin password.',
+      },
+      influxdb_admin_token: {
+        type: 'string',
+        description: 'InfluxDB admin API token.',
+      },
+      influxdb_org: {
+        type: 'string',
+        description: 'InfluxDB initial organization.',
+      },
+      influxdb_bucket: {
+        type: 'string',
+        description: 'InfluxDB initial bucket.',
       },
       name: {
         type: 'string',
@@ -5559,7 +6058,7 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
       },
       integration_token_uuid: {
-        description: 'Cloudflare token to use. Required when several tokens manage the zone of the hostname.',
+        description: 'DNS provider token to use. Required when several tokens manage the zone of the hostname.',
         type: 'string',
       },
       address: {
@@ -5577,7 +6076,7 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
       },
       integration_token_uuid: {
-        description: 'Cloudflare token to use. Required when several tokens manage the zone of the hostname.',
+        description: 'DNS provider token to use. Required when several tokens manage the zone of the hostname.',
         type: 'string',
       },
       address: {
@@ -5595,7 +6094,7 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
       },
       integration_token_uuid: {
-        description: 'Cloudflare token to use. Required when several tokens manage the zone of the hostname.',
+        description: 'DNS provider token to use. Required when several tokens manage the zone of the hostname.',
         type: 'string',
       },
       record_id: {
@@ -5621,7 +6120,7 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
       },
       integration_token_uuid: {
-        description: 'Cloudflare token to use. Required when several tokens manage the zone of the hostname.',
+        description: 'DNS provider token to use. Required when several tokens manage the zone of the hostname.',
         type: 'string',
       },
       record_id: {
@@ -5954,7 +6453,14 @@ export const SCHEMAS: Record<string, unknown> = {
     properties: {
       provider: {
         type: 'string',
-        enum: ['cloudflare', 'doppler', 'infisical', 'vault'],
+        enum: [
+          'cloudflare',
+          'hetzner',
+          'digitalocean',
+          'doppler',
+          'infisical',
+          'vault',
+        ],
       },
       name: {
         type: 'string',
@@ -5963,7 +6469,7 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'string',
       },
       capabilities: {
-        description: 'Cloudflare: dns, tunnel (tunnel needs dns). Default: dns. Secret managers: secrets.',
+        description: 'Cloudflare: dns, tunnel (tunnel needs dns). Other DNS providers: dns. Default: dns. Secret managers: secrets.',
         type: 'array',
         items: {
           type: 'string',
@@ -5971,7 +6477,7 @@ export const SCHEMAS: Record<string, unknown> = {
         },
       },
       automatic_dns: {
-        description: 'Cloudflare only. Create DNS records when a domain is added. Default: true.',
+        description: 'DNS providers only. Create DNS records when a domain is added. Default: true.',
         type: 'boolean',
       },
       proxied_dns: {
@@ -6002,7 +6508,7 @@ export const SCHEMAS: Record<string, unknown> = {
         },
       },
       automatic_dns: {
-        description: 'Cloudflare only.',
+        description: 'DNS providers only.',
         type: 'boolean',
       },
       proxied_dns: {
@@ -6012,6 +6518,155 @@ export const SCHEMAS: Record<string, unknown> = {
       metadata: {
         description: 'Secret managers only. Fields to change: base_url, client_id, namespace, timeout. An empty value removes a field.',
         type: 'object',
+      },
+    },
+    type: 'object',
+  },
+  'plan-environment-config': {
+    required: ['file'],
+    properties: {
+      file: {
+        description: 'The coolify.json file as text.',
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'plan-environment-config-template': {
+    required: ['repository', 'branch', 'source_type', 'server_uuid'],
+    properties: {
+      repository: {
+        description: 'The repository: a URL, or owner/name for a git app.',
+        type: 'string',
+      },
+      branch: {
+        type: 'string',
+      },
+      file_path: {
+        description: 'The default is coolify.json.',
+        type: 'string',
+      },
+      source_type: {
+        type: 'string',
+        enum: [
+          'public',
+          'github_app',
+          'gitlab_app',
+          'gitea_app',
+          'deploy_key',
+        ],
+      },
+      source_uuid: {
+        description: 'The UUID of the git app or the private key.',
+        type: 'string',
+      },
+      server_uuid: {
+        description: 'The server that reads the file. Resources that name no server run on it.',
+        type: 'string',
+      },
+      destination_uuid: {
+        description: 'Needed only when the server has more than one destination.',
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'create-from-environment-config-template': {
+    required: ['repository', 'branch', 'source_type', 'server_uuid'],
+    properties: {
+      repository: {
+        type: 'string',
+      },
+      branch: {
+        type: 'string',
+      },
+      file_path: {
+        type: 'string',
+      },
+      source_type: {
+        type: 'string',
+        enum: [
+          'public',
+          'github_app',
+          'gitlab_app',
+          'gitea_app',
+          'deploy_key',
+        ],
+      },
+      source_uuid: {
+        type: 'string',
+      },
+      server_uuid: {
+        type: 'string',
+      },
+      destination_uuid: {
+        type: 'string',
+      },
+      commit: {
+        description: 'The commit of the plan. Coolify creates the resources from the file at this commit. Without it, the head of the branch.',
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'create-config-link': {
+    required: ['project', 'environment', 'mode'],
+    properties: {
+      project: {
+        type: 'string',
+      },
+      environment: {
+        type: 'string',
+      },
+      mode: {
+        type: 'string',
+        enum: ['api', 'git'],
+      },
+      auto_apply: {
+        type: 'boolean',
+      },
+      server_uuid: {
+        description: 'Required for git. Reads the file, and resources that name no server go to it.',
+        type: 'string',
+      },
+      destination_uuid: {
+        description: 'The destination on that server. Needed when the server has more than one.',
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'update-config-link': {
+    properties: {
+      auto_apply: {
+        type: 'boolean',
+      },
+      server_uuid: {
+        description: 'Another server for the link. Plans the file again; resources that move wait for approval. Needs the deploy ability.',
+        type: 'string',
+      },
+      destination_uuid: {
+        description: 'The destination on that server. Needed when the server has more than one.',
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'apply-config': {
+    properties: {
+      file: {
+        type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'approve-config-revision': {
+    properties: {
+      delete_data: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
       },
     },
     type: 'object',
@@ -6324,6 +6979,11 @@ export const SCHEMAS: Record<string, unknown> = {
   'set-secret-manager-source': {
     required: ['integration_token_uuid'],
     properties: {
+      name: {
+        description: 'Source name: lowercase letters, digits, - and _. Variables reference a named source as {{vault.<name>.KEY}}.',
+        type: 'string',
+        default: 'default',
+      },
       integration_token_uuid: {
         type: 'string',
       },
@@ -6337,6 +6997,11 @@ export const SCHEMAS: Record<string, unknown> = {
   'configure-application-secret-manager': {
     required: ['integration_token_uuid'],
     properties: {
+      name: {
+        description: 'Source name: lowercase letters, digits, - and _. Variables reference a named source as {{vault.<name>.KEY}}.',
+        type: 'string',
+        default: 'default',
+      },
       integration_token_uuid: {
         type: 'string',
       },
@@ -6351,6 +7016,21 @@ export const SCHEMAS: Record<string, unknown> = {
     properties: {
       key: {
         type: 'string',
+      },
+      name: {
+        description: 'Source name: lowercase letters, digits, - and _. Variables reference a named source as {{vault.<name>.KEY}}.',
+        type: 'string',
+        default: 'default',
+      },
+    },
+    type: 'object',
+  },
+  'import-secret-manager-references': {
+    properties: {
+      name: {
+        description: 'Source name: lowercase letters, digits, - and _. Variables reference a named source as {{vault.<name>.KEY}}.',
+        type: 'string',
+        default: 'default',
       },
     },
     type: 'object',
@@ -6473,6 +7153,11 @@ export const SCHEMAS: Record<string, unknown> = {
         type: 'number',
         enum: [0.5, 1, 2, 4],
       },
+      image_rescan_days: {
+        description: 'Days between two rescans of the running images and the host packages. 0: no rescans, only scans at deployments and on request.',
+        type: 'integer',
+        enum: [1, 3, 7, 14, 30, 0],
+      },
     },
     type: 'object',
   },
@@ -6534,6 +7219,10 @@ export const SCHEMAS: Record<string, unknown> = {
         description: 'Public http(s) redirect URL, or null to clear.',
         type: ['string', 'null'],
       },
+      unknown_host_status: {
+        type: 'integer',
+        enum: [404, 503],
+      },
       proxy_error_page: {
         description: 'Custom HTML error page that the proxy shows for unknown hosts (when redirect_url is empty) and for resources in maintenance mode. Null restores the default page.',
         type: ['string', 'null'],
@@ -6589,6 +7278,10 @@ export const SCHEMAS: Record<string, unknown> = {
       sentinel_custom_url: {
         type: ['string', 'null'],
       },
+      is_sentinel_pull_enabled: {
+        description: 'Coolify reads Sentinel reports over SSH. Use it when the server cannot reach Coolify. Restarts Sentinel.',
+        type: 'boolean',
+      },
       traffic_topn: {
         type: 'integer',
         maximum: 1000,
@@ -6622,6 +7315,28 @@ export const SCHEMAS: Record<string, unknown> = {
         description: 'How Sentinel stores client IPs: full, anonymized (IPv4 /24, IPv6 /48), or off.',
         type: 'string',
         enum: ['full', 'anonymized', 'off'],
+      },
+      is_container_log_archive_enabled: {
+        description: 'Keep the logs of Coolify-managed containers after the container is removed. The size and retention limits need Sentinel 1.1.8 or later.',
+        type: 'boolean',
+      },
+      log_archive_max_file_mb: {
+        description: 'Size in MB at which an archive file is rotated. One rotated file is kept.',
+        type: 'integer',
+        maximum: 1024,
+        minimum: 1,
+      },
+      log_archive_max_total_mb: {
+        description: 'Total archive size in MB. Sentinel deletes the oldest files above it.',
+        type: 'integer',
+        maximum: 102400,
+        minimum: 1,
+      },
+      log_archive_retention_days: {
+        description: 'Sentinel deletes archive files that were not written for this many days.',
+        type: 'integer',
+        maximum: 365,
+        minimum: 1,
       },
     },
     type: 'object',
@@ -6838,6 +7553,20 @@ export const SCHEMAS: Record<string, unknown> = {
       ssh_host_key: {
         description: 'The SSH host key(s) to trust, as public key lines or known_hosts lines.',
         type: 'string',
+      },
+    },
+    type: 'object',
+  },
+  'execute-command-on-server-by-uuid': {
+    required: ['command'],
+    properties: {
+      command: {
+        type: 'string',
+        description: 'Shell command to execute on the server.',
+      },
+      timeout: {
+        type: 'integer',
+        description: 'Command timeout in seconds. Maximum 10 seconds. Defaults to 10 seconds.',
       },
     },
     type: 'object',
@@ -7228,6 +7957,14 @@ export const SCHEMAS: Record<string, unknown> = {
       is_shown_once: {
         type: 'boolean',
       },
+      compose_services: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        nullable: true,
+        description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
+      },
     },
     type: 'object',
   },
@@ -7252,6 +7989,14 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       is_shown_once: {
         type: 'boolean',
+      },
+      compose_services: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        nullable: true,
+        description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
       },
     },
     type: 'object',
@@ -7281,6 +8026,14 @@ export const SCHEMAS: Record<string, unknown> = {
             },
             is_shown_once: {
               type: 'boolean',
+            },
+            compose_services: {
+              type: 'array',
+              items: {
+                type: 'string',
+              },
+              nullable: true,
+              description: 'Docker Compose services that get this variable. Null or an empty list means all services. Only for Docker Compose resources.',
             },
           },
           type: 'object',
@@ -7620,6 +8373,84 @@ export const SCHEMAS: Record<string, unknown> = {
     },
     type: 'object',
   },
+  'prepare-static-site-archive-s3-upload': {
+    properties: {
+      application_uuid: {
+        type: 'string',
+        description: 'The archive site that this upload is a new version of.',
+      },
+    },
+    type: 'object',
+  },
+  'create-static-site-archive-application': {
+    required: ['project_uuid', 'server_uuid'],
+    properties: {
+      project_uuid: {
+        type: 'string',
+        description: 'The project UUID.',
+      },
+      server_uuid: {
+        type: 'string',
+        description: 'The server UUID.',
+      },
+      environment_name: {
+        type: 'string',
+        description: 'The environment name. You need to provide at least one of environment_name or environment_uuid.',
+      },
+      environment_uuid: {
+        type: 'string',
+        description: 'The environment UUID. You need to provide at least one of environment_name or environment_uuid.',
+      },
+      destination_uuid: {
+        type: 'string',
+        description: 'The destination UUID. Required when the server has more than one destination.',
+      },
+      name: {
+        type: 'string',
+        description: 'The application name.',
+      },
+      description: {
+        type: 'string',
+        description: 'The application description.',
+      },
+      domains: {
+        type: 'string',
+        description: 'The application URLs in a comma-separated list.',
+      },
+      autogenerate_domain: {
+        type: 'boolean',
+        default: true,
+        description: 'Generate a domain when domains is empty.',
+      },
+      force_domain_override: {
+        type: 'boolean',
+        default: false,
+        description: 'Use the domains even when another resource uses them.',
+      },
+      is_spa: {
+        type: 'boolean',
+        default: false,
+        description: 'Serve index.html for unknown paths (single-page application).',
+      },
+      upload_id: {
+        type: 'string',
+        format: 'uuid',
+        description: 'A completed upload from POST /applications/archive/uploads.',
+      },
+    },
+    type: 'object',
+  },
+  'deploy-static-site-archive': {
+    required: ['upload_id'],
+    properties: {
+      upload_id: {
+        type: 'string',
+        format: 'uuid',
+        description: 'A completed upload from POST /applications/archive/uploads.',
+      },
+    },
+    type: 'object',
+  },
   'create-tag': {
     required: ['name'],
     properties: {
@@ -7652,6 +8483,17 @@ export const SCHEMAS: Record<string, unknown> = {
       scan_images_on_new_servers: {
         type: 'boolean',
         description: 'Whether image scanning is turned on for servers added to the team from now on.',
+      },
+    },
+    type: 'object',
+  },
+  'exchange-oidc-token': {
+    required: ['token'],
+    properties: {
+      token: {
+        description: 'The OIDC ID token (JWT) of the CI job.',
+        type: 'string',
+        maxLength: 16384,
       },
     },
     type: 'object',
