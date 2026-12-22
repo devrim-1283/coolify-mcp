@@ -63,6 +63,8 @@ interface DestructiveOverride {
  * automations for it off, so from this token's point of view the server is gone.
  * The DNS replaces repoint a record that already served something else, and the
  * host-key reset makes Coolify trust whichever key the server presents next.
+ * The execs run any shell command; the two approvals release an unsafe
+ * coolify.json plan and an unreviewed fork commit.
  *
  * Matched on the operation id *and* on method+path template, so a caller
  * cannot dodge the gate by omitting the id or by renaming the operation.
@@ -85,6 +87,18 @@ const DESTRUCTIVE_OVERRIDES: readonly DestructiveOverride[] = [
   },
   { id: 'replace-service-dns-record', method: 'POST', path: '/services/{uuid}/dns/replace' },
   { id: 'reset-server-host-key-by-uuid', method: 'POST', path: '/servers/{uuid}/host-key/reset' },
+  {
+    id: 'execute-command-on-application-by-uuid',
+    method: 'POST',
+    path: '/applications/{uuid}/exec',
+  },
+  { id: 'execute-command-on-server-by-uuid', method: 'POST', path: '/servers/{uuid}/exec' },
+  { id: 'approve-config-revision', method: 'POST', path: '/config/revisions/{uuid}/approve' },
+  {
+    id: 'approve-preview-commit-by-pull-request-id',
+    method: 'POST',
+    path: '/applications/{uuid}/previews/{pull_request_id}/approve',
+  },
 ];
 
 // ---------------------------------------------------------------------------

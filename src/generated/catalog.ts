@@ -246,7 +246,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'get-application-logs-by-uuid',
@@ -356,7 +356,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid', 'pull_request_id'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'get-preview-application-logs-by-pull-request-id',
@@ -972,7 +972,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'release-config-revision',
@@ -2977,7 +2977,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'reset-server-host-key-by-uuid',

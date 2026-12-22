@@ -53,6 +53,15 @@ const TRUST_RESETS = ['reset-server-host-key-by-uuid'] as const;
 /** Hand a server to another Coolify instance and switch this instance's automations off. */
 const INSTANCE_HANDOFFS = ['migrate-server-between-instances', 'complete-server-transfer'] as const;
 
+/** Run any shell command in a container or on the host. */
+const COMMAND_EXECUTION = [
+  'execute-command-on-application-by-uuid',
+  'execute-command-on-server-by-uuid',
+] as const;
+
+/** Human approvals: an unsafe coolify.json plan, an unreviewed fork commit. */
+const APPROVALS = ['approve-config-revision', 'approve-preview-commit-by-pull-request-id'] as const;
+
 function ids(rows: readonly CatalogOperation[]): string[] {
   return rows.map((row) => row.id);
 }
@@ -163,6 +172,23 @@ describe('danger classification', () => {
     expect(operation?.danger).toBe('destructive');
   });
 
+  it.each([...COMMAND_EXECUTION, ...APPROVALS])(
+    'files %s as destructive even though it is a POST',
+    (id) => {
+      const operation = getOperation(id);
+
+      expect(operation, `${id} is not in the catalog`).toBeDefined();
+      expect(operation?.method).toBe('POST');
+      expect(operation?.danger).toBe('destructive');
+    },
+  );
+
+  it('leaves the plan-only and retry routes of coolify.json as ordinary writes', () => {
+    // Apply and resume refuse a plan that is not safe; only approve releases one.
+    expect(getOperation('apply-config')?.danger).toBe('write');
+    expect(getOperation('retry-config-revision')?.danger).toBe('write');
+  });
+
   it('files nothing else as destructive without being a DELETE', () => {
     // A widening here is a real change to the tool surface, so it should have to
     // be made deliberately rather than arriving with a regeneration.
@@ -170,9 +196,14 @@ describe('danger classification', () => {
       (operation) =>
         operation.danger === 'destructive' &&
         operation.method !== 'DELETE' &&
-        ![...API_KILL_SWITCHES, ...DATA_OVERWRITES, ...INSTANCE_HANDOFFS, ...TRUST_RESETS].includes(
-          operation.id as never,
-        ),
+        ![
+          ...API_KILL_SWITCHES,
+          ...DATA_OVERWRITES,
+          ...INSTANCE_HANDOFFS,
+          ...TRUST_RESETS,
+          ...COMMAND_EXECUTION,
+          ...APPROVALS,
+        ].includes(operation.id as never),
     );
 
     expect(ids(unexpected)).toEqual([]);
