@@ -239,9 +239,11 @@ Stopping production causes downtime, and downtime is not nothing. But
 something I cannot get back?_ A stop destroys no data, removes no configuration,
 and is undone by the `start` sitting in the same enum of the same tool. Coolify's
 genuinely destructive operations — the DELETEs; `POST /disable`, which locks
-the API token out of its own instance; and from 4.8.0 the shell `exec` routes and
-the approvals of an unsafe coolify.json plan or an unreviewed fork commit — are
-what the flag exists for.
+the API token out of its own instance; and from 4.8.0 the shell `exec` routes,
+scheduled tasks (stored commands), the approvals of an unsafe coolify.json plan
+or an unreviewed fork commit, opening a preview at any commit, and any request
+that sets `is_pr_deployments_public_approval_required` to something other than
+`true` — are what the flag exists for.
 
 Putting stop behind the flag would change what the flag _means_. It would stop
 being "can I destroy data" and become "can I do anything useful", because start,
@@ -290,7 +292,7 @@ into the package. Current contents:
 | Coolify version  | **4.8.0-rc.2**                                                                                            |
 | Spec sha256      | `e63401ec…`                                                                                               |
 | Operations       | **373**                                                                                                   |
-| By class         | 144 safe · 174 write · 55 destructive                                                                     |
+| By class         | 144 safe · 167 write · 62 destructive                                                                     |
 | Flagged `costly` | 4 — `POST /servers/{hetzner,digitalocean,vultr,hostinger}`, which provision billable cloud infrastructure |
 
 Building at release time rather than fetching at runtime is deliberate: a runtime
