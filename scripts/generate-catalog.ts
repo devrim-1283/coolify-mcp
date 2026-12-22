@@ -90,6 +90,9 @@ const DESTRUCTIVE_OVERRIDE_ROUTES: readonly string[] = [
   // Approves an unreviewed fork commit and deploys it: code from outside the
   // team runs on our server. That approval is the human check, so it stays one.
   'POST /applications/{uuid}/previews/{pull_request_id}/approve',
+  // Opens a preview at any `commit` the caller names, with no fork approval in
+  // between; the same route only redeploys an existing preview otherwise.
+  'POST /applications/{uuid}/previews',
 ];
 
 /**

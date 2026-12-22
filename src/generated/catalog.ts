@@ -312,7 +312,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'get-preview-deployment-by-pull-request-id',
