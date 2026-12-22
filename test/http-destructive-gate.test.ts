@@ -244,6 +244,46 @@ describe('destructive gate (transport layer)', () => {
     }
   });
 
+  it.each([
+    '/applications/app-1%2Fscheduled-tasks%2Ft-1',
+    '/applications/app-1%2fscheduled-tasks%2ft-1',
+    '/services/svc-1%5Cscheduled-tasks%5Ct-1',
+    '/applications/app-1%252Fscheduled-tasks',
+    '/applications/app-1/../servers/srv-1/exec',
+    '/applications/%2e%2e/servers/srv-1/exec',
+  ])('refuses the structural encoding in %s even with destructive allowed', async (path) => {
+    const error = await refusal(
+      coolifyRequest(
+        makeRequest({
+          connection: makeConnection({ allowDestructive: true }),
+          method: 'PATCH',
+          path,
+          body: { command: 'id' },
+        }),
+      ),
+    );
+
+    expect(error.kind).toBe('validation');
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('matches the override list on the decoded path', async () => {
+    // Coolify decodes before routing, so an encoded letter must not dodge the gate.
+    const error = await refusal(
+      coolifyRequest(makeRequest({ method: 'POST', path: '/servers/srv-1/%65xec' })),
+    );
+
+    expect(error.kind).toBe('destructive_blocked');
+  });
+
+  it('still sends an ordinary encoded parameter, such as a space', async () => {
+    const response = await coolifyRequest(
+      makeRequest({ method: 'GET', path: '/applications/my%20app' }),
+    );
+
+    expect(response.status).toBe(200);
+  });
+
   it('leaves the import upload, which only stages a file, as a write', async () => {
     const response = await coolifyRequest(
       makeRequest({ method: 'POST', path: '/databases/db-123/imports/uploads' }),

@@ -172,10 +172,26 @@ export function configureTransport(next: TransportContext): void {
 // ---------------------------------------------------------------------------
 
 /** Strips the optional `/api/v1` prefix and any trailing slash, for override matching. */
+/**
+ * Coolify (Laravel) routes on the percent-decoded path, so the override list is
+ * matched on it too: `/servers/%73rv/exec` must not slip past `/servers/{uuid}/exec`.
+ * Decoding per segment is safe because `assertSafePath` already refused any
+ * encoding that could change the segment structure.
+ */
 function normalizeOverridePath(path: string): string {
   const withoutPrefix = path.startsWith(API_BASE_PATH) ? path.slice(API_BASE_PATH.length) : path;
   const trimmed = withoutPrefix.replace(/\/+$/, '');
-  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const rooted = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return rooted.split('/').map(decodeSegment).join('/');
+}
+
+/** A malformed escape stays as sent; Coolify answers it 400, it cannot route anywhere. */
+function decodeSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
 }
 
 /** `{placeholder}` segments match any one non-empty segment; the rest must match exactly. */
@@ -211,7 +227,7 @@ function matchesDestructiveOverride(req: CoolifyRequest): boolean {
  */
 const FORK_APPROVAL_FIELD = 'is_pr_deployments_public_approval_required';
 
-function turnsOffForkApproval(body: unknown): boolean {
+export function turnsOffForkApproval(body: unknown): boolean {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return false;
   return (
     FORK_APPROVAL_FIELD in body && (body as Record<string, unknown>)[FORK_APPROVAL_FIELD] !== true
@@ -289,6 +305,15 @@ function readOnlyBlocked(req: CoolifyRequest): CoolifyError {
 
 /** Query strings, fragments, whitespace and backslashes. */
 const UNSAFE_PATH_CHARS = /[?#\\\s]/;
+/**
+ * An encoded slash or backslash, or an encoded percent that could decode to
+ * one, turns one path parameter into several segments on Coolify's side:
+ * `app-1%2Fscheduled-tasks%2Ft-1` reaches PATCH .../scheduled-tasks/{task_uuid}
+ * while looking like PATCH /applications/{uuid} here. Dot segments do the same
+ * by walking up a level.
+ */
+const STRUCTURAL_ENCODING = /%(?:2f|5c|25)/i;
+const DOT_SEGMENT = /(?:^|\/)(?:\.|%2e){1,2}(?:\/|$)/i;
 
 /** Control characters, checked by code point so no literal ever lands in this source file. */
 function hasControlCharacter(value: string): boolean {
@@ -313,6 +338,12 @@ function assertSafePath(path: string): void {
     // long enough to reach a future refactor that uses `new URL(path, base)`.
     throw invalidRequest(
       `Request path "${path}" is protocol-relative and would leave the connection host.`,
+    );
+  }
+  if (STRUCTURAL_ENCODING.test(path) || DOT_SEGMENT.test(path)) {
+    throw invalidRequest(
+      `Request path "${path}" carries an encoded slash, backslash or percent, or a dot segment.`,
+      'A path parameter is one segment: pass the id alone, without "/" or "..".',
     );
   }
   if (UNSAFE_PATH_CHARS.test(path) || hasControlCharacter(path)) {
