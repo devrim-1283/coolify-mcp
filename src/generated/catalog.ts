@@ -422,7 +422,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'update-scheduled-task-by-application-uuid',
@@ -433,7 +433,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid', 'task_uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'delete-scheduled-task-by-application-uuid',
@@ -455,7 +455,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid', 'task_uuid'],
     queryParams: [],
     hasBody: false,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'list-scheduled-task-executions-by-application-uuid',
@@ -3737,7 +3737,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'update-scheduled-task-by-service-uuid',
@@ -3748,7 +3748,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid', 'task_uuid'],
     queryParams: [],
     hasBody: true,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'delete-scheduled-task-by-service-uuid',
@@ -3770,7 +3770,7 @@ export const CATALOG: CatalogOperation[] = [
     pathParams: ['uuid', 'task_uuid'],
     queryParams: [],
     hasBody: false,
-    danger: 'write',
+    danger: 'destructive',
   },
   {
     id: 'list-scheduled-task-executions-by-service-uuid',

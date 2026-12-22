@@ -189,15 +189,16 @@ const WRITE_DOOR: Door = {
 };
 // POST as well as DELETE: `POST /disable` switches the API off, which locks the
 // token out of its own instance and is irreversible from the token's viewpoint.
+// PATCH: changing a scheduled task's command is as dangerous as creating one.
 const DESTRUCTIVE_DOOR: Door = {
   tool: 'execute_destructive_operation',
   danger: 'destructive',
-  methods: ['DELETE', 'POST'],
+  methods: ['DELETE', 'POST', 'PATCH'],
 };
 
 const DOORS: readonly Door[] = [READ_DOOR, WRITE_DOOR, DESTRUCTIVE_DOOR];
 
-function doorFor(operation: CatalogOperation): Door | undefined {
+export function doorFor(operation: CatalogOperation): Door | undefined {
   return DOORS.find((door) => door.danger === operation.danger);
 }
 

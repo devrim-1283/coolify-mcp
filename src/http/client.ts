@@ -63,7 +63,7 @@ interface DestructiveOverride {
  * automations for it off, so from this token's point of view the server is gone.
  * The DNS replaces repoint a record that already served something else, and the
  * host-key reset makes Coolify trust whichever key the server presents next.
- * The execs run any shell command; the two approvals release an unsafe
+ * The execs and scheduled tasks run any shell command; the two approvals release an unsafe
  * coolify.json plan and an unreviewed fork commit.
  *
  * Matched on the operation id *and* on method+path template, so a caller
@@ -93,6 +93,36 @@ const DESTRUCTIVE_OVERRIDES: readonly DestructiveOverride[] = [
     path: '/applications/{uuid}/exec',
   },
   { id: 'execute-command-on-server-by-uuid', method: 'POST', path: '/servers/{uuid}/exec' },
+  {
+    id: 'create-scheduled-task-by-application-uuid',
+    method: 'POST',
+    path: '/applications/{uuid}/scheduled-tasks',
+  },
+  {
+    id: 'update-scheduled-task-by-application-uuid',
+    method: 'PATCH',
+    path: '/applications/{uuid}/scheduled-tasks/{task_uuid}',
+  },
+  {
+    id: 'execute-scheduled-task-by-application-uuid',
+    method: 'POST',
+    path: '/applications/{uuid}/scheduled-tasks/{task_uuid}/execute',
+  },
+  {
+    id: 'create-scheduled-task-by-service-uuid',
+    method: 'POST',
+    path: '/services/{uuid}/scheduled-tasks',
+  },
+  {
+    id: 'update-scheduled-task-by-service-uuid',
+    method: 'PATCH',
+    path: '/services/{uuid}/scheduled-tasks/{task_uuid}',
+  },
+  {
+    id: 'execute-scheduled-task-by-service-uuid',
+    method: 'POST',
+    path: '/services/{uuid}/scheduled-tasks/{task_uuid}/execute',
+  },
   { id: 'approve-config-revision', method: 'POST', path: '/config/revisions/{uuid}/approve' },
   {
     id: 'approve-preview-commit-by-pull-request-id',

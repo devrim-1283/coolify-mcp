@@ -76,6 +76,14 @@ const DESTRUCTIVE_OVERRIDE_ROUTES: readonly string[] = [
   // worst command a caller could send.
   'POST /applications/{uuid}/exec',
   'POST /servers/{uuid}/exec',
+  // A scheduled task is a stored shell command that cron runs in a container.
+  // Creating one, changing its command and running it are exec by another route.
+  'POST /applications/{uuid}/scheduled-tasks',
+  'PATCH /applications/{uuid}/scheduled-tasks/{task_uuid}',
+  'POST /applications/{uuid}/scheduled-tasks/{task_uuid}/execute',
+  'POST /services/{uuid}/scheduled-tasks',
+  'PATCH /services/{uuid}/scheduled-tasks/{task_uuid}',
+  'POST /services/{uuid}/scheduled-tasks/{task_uuid}/execute',
   // Approves a coolify.json plan that was held back because it is not safe;
   // `delete_data` names the resources whose data the apply then removes.
   'POST /config/revisions/{uuid}/approve',
