@@ -39,6 +39,11 @@ add operations that `search_operations` did not previously return.
 - The HTTP client gate classifies any request whose body sets
   `is_pr_deployments_public_approval_required` to anything but `true` as
   destructive, whatever its path.
+- The HTTP client refuses paths with an encoded slash, backslash or percent, or
+  a dot segment, and matches the destructive overrides on the decoded path,
+  which is what Coolify routes on.
+- A write whose body makes it destructive is refused by
+  `execute_write_operation` and runs through `execute_destructive_operation`.
 - `execute-command-on-application-by-uuid`, `execute-command-on-server-by-uuid`,
   `approve-config-revision` and `approve-preview-commit-by-pull-request-id` are
   destructive overrides in the generator and the HTTP client gate.
