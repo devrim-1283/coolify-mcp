@@ -621,14 +621,15 @@ paginate, and which `list_deployments` uses when given an `application_uuid`.
 
 **Things Coolify's API cannot do, so neither can we.** Command execution exists
 from 4.8.0 (`POST /applications/{uuid}/exec`, `POST /servers/{uuid}/exec`), and
-it is destructive: it needs `COOLIFY_ALLOW_DESTRUCTIVE`. No healthcheck endpoint —
+it is destructive: it needs `COOLIFY_ALLOW_DESTRUCTIVE`, and so do scheduled
+tasks, which are stored commands. No healthcheck endpoint —
 healthchecks are roughly fifteen fields on `PATCH /applications/{uuid}`. No file
 upload: `POST …/imports/uploads` takes a multipart body, which a JSON tool call
 cannot carry, so database imports have to come from S3. We will not ship a tool that pretends otherwise.
 
 **The catalog is generated from a pinned spec.** It is built at release time from
 Coolify **4.8.0-rc.2** (spec sha `e63401ec…`), covering **373 operations** — 144 read,
-174 write, 55 destructive, 4 flagged as provisioning billable cloud
+167 write, 62 destructive, 4 flagged as provisioning billable cloud
 infrastructure. An instance newer than the catalog may expose operations we do
 not list; `search_operations` says so explicitly when nothing matches, naming the
 spec version and date. CI fails the build when `npm run codegen` produces a diff,

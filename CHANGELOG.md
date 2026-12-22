@@ -31,6 +31,14 @@ add operations that `search_operations` did not previously return.
 
 ### Security
 
+- Scheduled tasks are command execution: creating, updating and running one
+  (applications and services) are destructive, and the destructive door now
+  runs PATCH for the update.
+- `create-preview-deployment-by-application-uuid` is destructive: it can open a
+  preview at any commit without the fork approval.
+- The HTTP client gate classifies any request whose body sets
+  `is_pr_deployments_public_approval_required` to anything but `true` as
+  destructive, whatever its path.
 - `execute-command-on-application-by-uuid`, `execute-command-on-server-by-uuid`,
   `approve-config-revision` and `approve-preview-commit-by-pull-request-id` are
   destructive overrides in the generator and the HTTP client gate.
