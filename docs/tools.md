@@ -285,10 +285,10 @@ into the package. Current contents:
 
 |                  |                                                                                                           |
 | ---------------- | --------------------------------------------------------------------------------------------------------- |
-| Coolify version  | **4.7.5**                                                                                                 |
-| Spec sha256      | `01d0fac5…`                                                                                               |
-| Operations       | **330**                                                                                                   |
-| By class         | 125 safe · 155 write · 50 destructive                                                                     |
+| Coolify version  | **4.7.13**                                                                                                |
+| Spec sha256      | `356baa98…`                                                                                               |
+| Operations       | **334**                                                                                                   |
+| By class         | 129 safe · 155 write · 50 destructive                                                                     |
 | Flagged `costly` | 4 — `POST /servers/{hetzner,digitalocean,vultr,hostinger}`, which provision billable cloud infrastructure |
 
 Building at release time rather than fetching at runtime is deliberate: a runtime

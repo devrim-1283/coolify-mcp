@@ -20,6 +20,12 @@ add operations that `search_operations` did not previously return.
 
 ### Added
 
+- **Catalog tracks Coolify 4.7.13** (was 4.7.5): 334 operations, up from 330,
+  none removed. New: backup execution history for storage backups
+  (`list-{application,database,service}-storage-backup-executions`) and
+  `get-current-team-members-deprecated`. Existing schemas pick up
+  `public_ipv4` / `public_ipv6` on servers, the public address DNS checks and
+  records use when Coolify reaches a server over a private network.
 - **Catalog tracks Coolify 4.7.5** (was 4.5.0): 330 operations, up from 301,
   none removed. New: image vulnerability scanning (`get-server-image-scanning`,
   `update-server-image-scanning`, `list-vulnerabilities` and per-resource

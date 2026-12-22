@@ -1,5 +1,5 @@
 // GENERATED FILE — DO NOT EDIT, run npm run codegen
-// Source: scripts/coolify-openapi.json (Coolify 4.7.5)
+// Source: scripts/coolify-openapi.json (Coolify 4.7.13)
 
 /**
  * Dereferenced, pruned request-body schemas keyed by operation id.
@@ -512,7 +512,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -1063,7 +1062,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -1614,7 +1612,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -2165,7 +2162,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -2606,7 +2602,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -3029,7 +3024,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -3578,7 +3572,6 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       gpu_driver: {
         type: 'string',
-        nullable: true,
         description: 'GPU driver name.',
       },
       gpu_count: {
@@ -6808,6 +6801,16 @@ export const SCHEMAS: Record<string, unknown> = {
         nullable: true,
         description: 'Wildcard domain (URL) used to generate domains for new resources on this server. Null removes it.',
       },
+      public_ipv4: {
+        type: 'string',
+        nullable: true,
+        description: 'Public IPv4 that DNS checks and DNS records use instead of the server IP, for servers that Coolify reaches over a private network. Ignored for localhost. Null removes it.',
+      },
+      public_ipv6: {
+        type: 'string',
+        nullable: true,
+        description: 'Public IPv6 that DNS checks and DNS records use instead of the server IP, for servers that Coolify reaches over a private network. Ignored for localhost. Null removes it.',
+      },
       server_timezone: {
         type: 'string',
         description: 'Timezone of the server, for example Europe/Berlin. Scheduled tasks and backups use it.',
@@ -7162,7 +7165,7 @@ export const SCHEMAS: Record<string, unknown> = {
       },
       docker_compose_raw: {
         type: 'string',
-        description: 'The base64 encoded Docker Compose content.',
+        description: 'The base64 encoded Docker Compose content. New or changed inline content of a file mount (`content`) needs a token with the deploy permission.',
       },
       urls: {
         type: 'array',
