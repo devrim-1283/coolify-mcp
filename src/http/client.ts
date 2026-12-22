@@ -64,7 +64,8 @@ interface DestructiveOverride {
  * The DNS replaces repoint a record that already served something else, and the
  * host-key reset makes Coolify trust whichever key the server presents next.
  * The execs and scheduled tasks run any shell command; the two approvals release an unsafe
- * coolify.json plan and an unreviewed fork commit.
+ * coolify.json plan and an unreviewed fork commit, and opening a preview can
+ * deploy any commit without that approval.
  *
  * Matched on the operation id *and* on method+path template, so a caller
  * cannot dodge the gate by omitting the id or by renaming the operation.
@@ -128,6 +129,11 @@ const DESTRUCTIVE_OVERRIDES: readonly DestructiveOverride[] = [
     id: 'approve-preview-commit-by-pull-request-id',
     method: 'POST',
     path: '/applications/{uuid}/previews/{pull_request_id}/approve',
+  },
+  {
+    id: 'create-preview-deployment-by-application-uuid',
+    method: 'POST',
+    path: '/applications/{uuid}/previews',
   },
 ];
 

@@ -152,6 +152,7 @@ describe('destructive gate (transport layer)', () => {
     ['execute-command-on-server-by-uuid', '/servers/srv-1/exec'],
     ['approve-config-revision', '/config/revisions/rev-1/approve'],
     ['approve-preview-commit-by-pull-request-id', '/applications/app-1/previews/42/approve'],
+    ['create-preview-deployment-by-application-uuid', '/applications/app-1/previews'],
   ])('refuses %s, a command or an approval, by path and by id', async (id, path) => {
     const byPath = await refusal(coolifyRequest(makeRequest({ method: 'POST', path })));
     const byId = await refusal(

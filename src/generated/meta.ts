@@ -9,5 +9,5 @@ export const METADATA: CatalogMeta = {
   rawOperationCount: 373,
   strippedCount: 0,
   operationCount: 373,
-  generatedAt: '2026-12-22T11:07:58.130Z',
+  generatedAt: '2026-12-22T11:09:18.556Z',
 };

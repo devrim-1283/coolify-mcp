@@ -71,7 +71,12 @@ const SCHEDULED_COMMANDS = [
 ] as const;
 
 /** Human approvals: an unsafe coolify.json plan, an unreviewed fork commit. */
-const APPROVALS = ['approve-config-revision', 'approve-preview-commit-by-pull-request-id'] as const;
+const APPROVALS = [
+  'approve-config-revision',
+  'approve-preview-commit-by-pull-request-id',
+  // Opens a preview at any commit, which skips the fork approval above.
+  'create-preview-deployment-by-application-uuid',
+] as const;
 
 function ids(rows: readonly CatalogOperation[]): string[] {
   return rows.map((row) => row.id);
