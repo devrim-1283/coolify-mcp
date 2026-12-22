@@ -20,6 +20,20 @@ add operations that `search_operations` did not previously return.
 
 ### Added
 
+- **Catalog tracks Coolify 4.8.0-rc.2** (was 4.7.13): 373 operations, up from
+  334, none removed (144 safe, 174 write, 55 destructive). New: coolify.json
+  links, plans, revisions and exports (new `config` family), application,
+  database and server metrics, application and service traffic, `exec` in
+  application containers and on servers, static sites deployed from archives,
+  deploy to one destination, fork preview approval, storage backup schedules,
+  Gotify and Ntfy notifications, InfluxDB, and OIDC token exchange for CI
+  (`security`). On a 4.7.x instance the new routes answer 404.
+
+### Security
+
+- `execute-command-on-application-by-uuid`, `execute-command-on-server-by-uuid`,
+  `approve-config-revision` and `approve-preview-commit-by-pull-request-id` are
+  destructive overrides in the generator and the HTTP client gate.
 - **Catalog tracks Coolify 4.7.13** (was 4.7.5): 334 operations, up from 330,
   none removed. New: backup execution history for storage backups
   (`list-{application,database,service}-storage-backup-executions`) and
