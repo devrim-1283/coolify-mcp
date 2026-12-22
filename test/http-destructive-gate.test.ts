@@ -147,6 +147,22 @@ describe('destructive gate (transport layer)', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['execute-command-on-application-by-uuid', '/applications/app-1/exec'],
+    ['execute-command-on-server-by-uuid', '/servers/srv-1/exec'],
+    ['approve-config-revision', '/config/revisions/rev-1/approve'],
+    ['approve-preview-commit-by-pull-request-id', '/applications/app-1/previews/42/approve'],
+  ])('refuses %s, a command or an approval, by path and by id', async (id, path) => {
+    const byPath = await refusal(coolifyRequest(makeRequest({ method: 'POST', path })));
+    const byId = await refusal(
+      coolifyRequest(makeRequest({ method: 'POST', path: '/something-else', operationId: id })),
+    );
+
+    expect(byPath.kind).toBe('destructive_blocked');
+    expect(byId.kind).toBe('destructive_blocked');
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it('leaves the import upload, which only stages a file, as a write', async () => {
     const response = await coolifyRequest(
       makeRequest({ method: 'POST', path: '/databases/db-123/imports/uploads' }),

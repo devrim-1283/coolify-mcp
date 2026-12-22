@@ -71,6 +71,17 @@ const DESTRUCTIVE_OVERRIDE_ROUTES: readonly string[] = [
   // whatever the server presents next, so a man in the middle at that moment
   // becomes the trusted host.
   'POST /servers/{uuid}/host-key/reset',
+  // Runs an arbitrary shell command in a container or on the host over Coolify
+  // SSH. Nothing bounds what the command does, so it is as destructive as the
+  // worst command a caller could send.
+  'POST /applications/{uuid}/exec',
+  'POST /servers/{uuid}/exec',
+  // Approves a coolify.json plan that was held back because it is not safe;
+  // `delete_data` names the resources whose data the apply then removes.
+  'POST /config/revisions/{uuid}/approve',
+  // Approves an unreviewed fork commit and deploys it: code from outside the
+  // team runs on our server. That approval is the human check, so it stays one.
+  'POST /applications/{uuid}/previews/{pull_request_id}/approve',
 ];
 
 /**
