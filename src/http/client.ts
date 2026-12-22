@@ -200,12 +200,32 @@ function matchesDestructiveOverride(req: CoolifyRequest): boolean {
 }
 
 /**
+ * Coolify holds every commit of a fork pull request for an admin's approval
+ * while this application setting is true, its default. Setting it to anything
+ * else lets fork code deploy unreviewed, which is the check
+ * `approve-preview-commit-by-pull-request-id` exists to keep.
+ *
+ * Matched on the body of any request, whatever its path or id: the field means
+ * the same on PATCH /applications/{uuid} and on all six create routes, and a
+ * path list would be one more thing a caller could route around.
+ */
+const FORK_APPROVAL_FIELD = 'is_pr_deployments_public_approval_required';
+
+function turnsOffForkApproval(body: unknown): boolean {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return false;
+  return (
+    FORK_APPROVAL_FIELD in body && (body as Record<string, unknown>)[FORK_APPROVAL_FIELD] !== true
+  );
+}
+
+/**
  * What the transport can work out on its own, with no catalog and no tool layer.
  * This is the floor: the classification can be raised from here, never lowered.
  */
 function baselineDanger(req: CoolifyRequest): DangerClass {
   if (matchesDestructiveOverride(req)) return 'destructive';
   if (req.method === 'DELETE') return 'destructive';
+  if (turnsOffForkApproval(req.body)) return 'destructive';
   return req.method === 'GET' ? 'safe' : 'write';
 }
 

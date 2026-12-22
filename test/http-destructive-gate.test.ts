@@ -198,6 +198,52 @@ describe('destructive gate (transport layer)', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it.each([false, 'false', 0, null])(
+    'refuses turning fork approval off (%s) on an application update',
+    async (value) => {
+      const error = await refusal(
+        coolifyRequest(
+          makeRequest({
+            method: 'PATCH',
+            path: '/applications/app-1',
+            operationId: 'update-application-by-uuid',
+            body: { is_pr_deployments_public_approval_required: value },
+          }),
+        ),
+      );
+
+      expect(error.kind).toBe('destructive_blocked');
+      expect(fetchSpy).not.toHaveBeenCalled();
+    },
+  );
+
+  it('refuses turning fork approval off on a create route too', async () => {
+    const error = await refusal(
+      coolifyRequest(
+        makeRequest({
+          method: 'POST',
+          path: '/applications/public',
+          body: { name: 'x', is_pr_deployments_public_approval_required: false },
+        }),
+      ),
+    );
+
+    expect(error.kind).toBe('destructive_blocked');
+  });
+
+  it('lets an update that keeps fork approval on, or leaves it out, through as a write', async () => {
+    for (const body of [
+      { is_pr_deployments_public_approval_required: true },
+      { name: 'renamed' },
+    ]) {
+      const response = await coolifyRequest(
+        makeRequest({ method: 'PATCH', path: '/applications/app-1', body }),
+      );
+
+      expect(response.status).toBe(200);
+    }
+  });
+
   it('leaves the import upload, which only stages a file, as a write', async () => {
     const response = await coolifyRequest(
       makeRequest({ method: 'POST', path: '/databases/db-123/imports/uploads' }),
